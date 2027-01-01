@@ -1,2 +1,2 @@
 # aurelia-dental-studio
-A dental clinic appointment booking and management system for AURELIA Dental Studio.
+A multi-branch dental appointment booking and clinic management system built with React, TypeScript, Laravel, MySQL, and Docker.

@@ -1,0 +1,45 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aurelia-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/html
+      - aurelia_backend_vendor:/var/www/html/vendor
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: aurelia
+      DB_USERNAME: aurelia
+      DB_PASSWORD: aurelia_dev_password
+
+  mysql:
+    image: mysql:8.0
+    container_name: aurelia-mysql
+    restart: unless-stopped
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: aurelia
+      MYSQL_USER: aurelia
+      MYSQL_PASSWORD: aurelia_dev_password
+      MYSQL_ROOT_PASSWORD: root_dev_password
+    volumes:
+      - aurelia_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_dev_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  aurelia_mysql_data:
+  aurelia_backend_vendor:
